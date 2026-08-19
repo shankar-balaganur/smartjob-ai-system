@@ -1,20 +1,35 @@
+import os
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
-# ⚠️ Replace 'yourpassword' with your actual MySQL root password!
-# Format: mysql+pymysql://username:password@localhost:3306/database_name
-SQLALCHEMY_DATABASE_URL = "mysql+pymysql://root:Shankar%402004@localhost:3306/smartjob_db"
+# ── Cloud-Resilient Database Configuration ──
+# Reads environment variable if set, otherwise tries local MySQL, then falls back to SQLite
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-# Create the SQLAlchemy Engine
-engine = create_engine(SQLALCHEMY_DATABASE_URL)
+if not DATABASE_URL:
+    # Try MySQL first (local development)
+    mysql_url = "mysql+pymysql://root:Shankar%402004@localhost:3306/smartjob_db"
+    try:
+        test_engine = create_engine(mysql_url, connect_args={"connect_timeout": 2})
+        with test_engine.connect():
+            DATABASE_URL = mysql_url
+            print("🗄️ Connected to local MySQL database!")
+    except Exception:
+        # Fallback to SQLite on Cloud/Render
+        DATABASE_URL = "sqlite:///./smartjob.db"
+        print("🗄️ Using local/cloud SQLite database: smartjob.db")
 
-# Create a SessionLocal class. Each instance is a database session.
+# Handle PostgreSQL URLs on Render if applicable
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+
+# Create Engine
+connect_args = {"check_same_thread": False} if "sqlite" in DATABASE_URL else {}
+engine = create_engine(DATABASE_URL, connect_args=connect_args)
+
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
-
-# Base class for all our database models
 Base = declarative_base()
 
-# Dependency function to use in our FastAPI routes
 def get_db():
     db = SessionLocal()
     try:
