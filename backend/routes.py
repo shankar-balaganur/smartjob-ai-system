@@ -16,12 +16,12 @@ security = HTTPBearer()
 
 class RegisterRequest(BaseModel):
     name: str
-    email: EmailStr
+    email: str
     password: str
     role: str  # STUDENT or RECRUITER
 
 class LoginRequest(BaseModel):
-    email: EmailStr
+    email: str
     password: str
 
 class SkillsUpdateRequest(BaseModel):
@@ -84,18 +84,19 @@ auth_router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 
 @auth_router.post("/register")
 def register(request: RegisterRequest, db: Session = Depends(get_db)):
-    if db.query(User).filter(User.email == request.email).first():
+    email_clean = request.email.strip().lower()
+    if db.query(User).filter(User.email == email_clean).first():
         raise HTTPException(status_code=400, detail="Email already registered")
 
-    if request.role not in ["STUDENT", "RECRUITER"]:
+    if request.role.upper() not in ["STUDENT", "RECRUITER"]:
         raise HTTPException(status_code=400, detail="Role must be STUDENT or RECRUITER")
 
     hashed_pw = get_password_hash(request.password)
     new_user = User(
-        name=request.name,
-        email=request.email,
+        name=request.name.strip(),
+        email=email_clean,
         password=hashed_pw,
-        role=request.role
+        role=request.role.upper()
     )
     db.add(new_user)
     db.commit()

@@ -549,9 +549,18 @@
         const data = await res.json();
 
         if (res.ok) {
-          showAuthAlert('🎉 Account created successfully! Please sign in.', 'success');
-          document.getElementById('registerForm').reset();
-          setTimeout(() => switchAuthTab('login'), 1500);
+          localStorage.setItem('token',  data.token);
+          localStorage.setItem('role',   data.role);
+          localStorage.setItem('name',   data.name);
+          localStorage.setItem('email',  email);
+          localStorage.setItem('userId', data.id);
+
+          showAuthAlert('🎉 Account created! Redirecting to your dashboard...', 'success');
+          
+          setTimeout(() => {
+            if (data.role === 'STUDENT')        window.location.href = 'student/dashboard.html';
+            else if (data.role === 'RECRUITER') window.location.href = 'recruiter/dashboard.html';
+          }, 800);
         } else {
           showAuthAlert(data.detail || 'Registration failed.', 'error');
         }
