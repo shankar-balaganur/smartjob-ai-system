@@ -3,8 +3,9 @@
 //   File: assets/js/api.js
 // ============================================================
 
-// Change line 5 in frontend/assets/js/api.js to:
-const BASE_URL = "https://smartjob-backend-zeua.onrender.com";
+const BASE_URL = window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
+  ? "http://127.0.0.1:8000"
+  : "https://smartjob-backend-zeua.onrender.com";
 
 // ── 1. THEME MANAGEMENT (DARK / LIGHT MODE) ──
 function initTheme() {

@@ -416,7 +416,7 @@
   ══════════════════════════════════════════════════ -->
   <script src="assets/js/api.js"></script>
   <script>
-    const API_ENDPOINT = "http://127.0.0.1:8000";
+    const API_ENDPOINT = typeof BASE_URL !== 'undefined' ? BASE_URL : "https://smartjob-backend-zeua.onrender.com";
 
     let currentLoginRole = 'STUDENT';
     let currentRegRole   = 'STUDENT';
