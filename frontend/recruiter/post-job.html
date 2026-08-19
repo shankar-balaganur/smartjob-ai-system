@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post a Job — SmartJob AI</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <style>
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 36px;
+    }
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      transition: all var(--transition-fast);
+    }
+    .sidebar-link:hover {
+      background: var(--bg-main);
+      color: var(--accent);
+    }
+    .sidebar-link.active {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+    .main-area {
+      padding: 36px 40px;
+      background: var(--bg-main);
+      overflow-y: auto;
+    }
+    .post-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 28px;
+      align-items: start;
+    }
+    .card-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+    .preview-sticky {
+      position: sticky;
+      top: 36px;
+    }
+    .skills-cloud-box {
+      min-height: 80px;
+      padding: 14px;
+      background: var(--bg-main);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
+    .skill-pill button {
+      border: none;
+      background: rgba(99, 102, 241, 0.2);
+      color: var(--accent);
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+    }
+    .skill-pill button:hover {
+      background: var(--rose);
+      color: white;
+    }
+    @media (max-width: 960px) {
+      .dashboard-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .post-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div>
+      <div class="sidebar-brand">
+        <div class="brand-icon-wrapper" style="width:34px; height:34px; font-size:1rem;">🎯</div>
+        <span>SmartJob</span><span style="color:var(--cyan); font-size:0.9rem;">AI</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link">
+          <span>💼</span> My Job Postings
+        </a>
+        <a href="post-job.html" class="sidebar-link active">
+          <span>➕</span> Post a New Job
+        </a>
+      </nav>
+    </div>
+    <div>
+      <button class="btn btn-secondary btn-full btn-sm" onclick="logout()">
+        🚪 Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <div style="margin-bottom: 28px;">
+      <h1 style="font-size:1.8rem; margin-bottom:4px;">Create a New Job Listing ➕</h1>
+      <p style="color:var(--text-muted);">Fill in the details below. Our AI engine will instantly rank applicants by match score.</p>
+    </div>
+
+    <div id="post-alert" class="alert-box" style="margin-bottom:20px;"></div>
+
+    <div class="post-grid">
+      
+      <!-- FORM -->
+      <div>
+        <form id="postJobForm" onsubmit="handlePostJob(event)">
+          
+          <div class="card-panel">
+            <h3 style="font-size:1.15rem; margin-bottom:18px;">📝 Role Information</h3>
+
+            <div class="form-group">
+              <label class="form-label" for="jobTitle">Job Title *</label>
+              <input type="text" id="jobTitle" class="form-input" placeholder="e.g. Senior Python Developer" required oninput="updateLivePreview()" />
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+              <div class="form-group">
+                <label class="form-label" for="company">Company Name *</label>
+                <input type="text" id="company" class="form-input" placeholder="e.g. TechCorp India" required oninput="updateLivePreview()" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="location">Location *</label>
+                <input type="text" id="location" class="form-input" placeholder="e.g. Bangalore / Remote" required oninput="updateLivePreview()" />
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+              <div class="form-group">
+                <label class="form-label" for="jobType">Employment Type</label>
+                <select id="jobType" class="form-input" onchange="updateLivePreview()">
+                  <option value="FULL_TIME">Full Time</option>
+                  <option value="INTERNSHIP">Internship</option>
+                  <option value="CONTRACT">Contract</option>
+                  <option value="REMOTE">Remote</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="salary">Salary Range</label>
+                <input type="text" id="salary" class="form-input" placeholder="e.g. ₹10–15 LPA" oninput="updateLivePreview()" />
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-bottom:0;">
+              <label class="form-label" for="description">Job Description</label>
+              <textarea id="description" class="form-input" rows="4" placeholder="Describe the responsibilities and tech stack requirements..." oninput="updateLivePreview()"></textarea>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <h3 style="font-size:1.15rem;">🛠️ Required Technical Skills *</h3>
+              <span class="badge badge-ai" id="skill-count-badge">0 Skills</span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:16px;">The AI model compares candidates' profiles against these exact skills.</p>
+
+            <div class="skills-cloud-box" id="skills-cloud"></div>
+
+            <div style="display:flex; gap:10px; margin-bottom:16px;">
+              <input type="text" id="skillInput" class="form-input" placeholder="Add a skill (e.g. FastAPI, Docker, SQL)..." onkeydown="handleSkillKey(event)" />
+              <button type="button" class="btn btn-primary" onclick="addSkill()">+ Add</button>
+            </div>
+
+            <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:10px;">
+              ⚡ Popular Skills:
+            </div>
+            <div id="popular-chips" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg btn-glow" id="submit-job-btn">
+            🚀 Publish Job Listing
+          </button>
+        </form>
+      </div>
+
+      <!-- LIVE PREVIEW CARD -->
+      <div class="preview-sticky">
+        <div style="font-size:0.82rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:10px;">
+          👁️ Live Preview
+        </div>
+        <div class="card-panel" style="padding:24px;">
+          <span class="badge badge-ai" style="margin-bottom:8px;">Active Job Listing</span>
+          <h3 id="prev-title" style="font-size:1.2rem; margin-bottom:2px;">Your Job Title</h3>
+          <p id="prev-company" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:14px;">Company · Location</p>
+          <p id="prev-salary" style="font-size:0.85rem; font-weight:700; color:var(--accent); margin-bottom:16px;">💰 Competitive</p>
+          
+          <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:8px;">Required Skills</div>
+          <div id="prev-skills" style="display:flex; flex-wrap:wrap; gap:6px;">
+            <span class="skill-tag neutral">No skills added yet</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script>
+  let requiredSkills = [];
+  const POPULAR_SKILLS = ['Python', 'FastAPI', 'Django', 'SQL', 'Docker', 'Machine Learning', 'React', 'JavaScript', 'AWS', 'REST API'];
+
+  window.addEventListener('DOMContentLoaded', () => {
+    if (!requireAuth('RECRUITER')) return;
+    renderPopularChips();
+    const name = getName();
+    if (name) document.getElementById('company').value = name;
+    updateLivePreview();
+  });
+
+  function handleSkillKey(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      addSkill();
+    }
+  }
+
+  function addSkill(skillName) {
+    const input = document.getElementById('skillInput');
+    const raw = (skillName || input.value).trim();
+    if (!raw) return;
+    if (requiredSkills.some(s => s.toLowerCase() === raw.toLowerCase())) {
+      input.value = '';
+      return;
+    }
+    requiredSkills.push(raw);
+    input.value = '';
+    renderSkillCloud();
+    updateLivePreview();
+  }
+
+  function removeSkill(skill) {
+    requiredSkills = requiredSkills.filter(s => s !== skill);
+    renderSkillCloud();
+    updateLivePreview();
+  }
+
+  function renderSkillCloud() {
+    const container = document.getElementById('skills-cloud');
+    document.getElementById('skill-count-badge').textContent = `${requiredSkills.length} Skills`;
+    if (requiredSkills.length === 0) {
+      container.innerHTML = `<span style="font-size:0.85rem; color:var(--text-muted); align-self:center;">Add skills above or click popular skills.</span>`;
+      return;
+    }
+    container.innerHTML = requiredSkills.map(s => `
+      <div class="skill-pill">
+        <span>${s}</span>
+        <button onclick="removeSkill('${s}')">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function renderPopularChips() {
+    document.getElementById('popular-chips').innerHTML = POPULAR_SKILLS.map(s => `
+      <button type="button" class="demo-chip" onclick="addSkill('${s}')">+ ${s}</button>
+    `).join('');
+  }
+
+  function updateLivePreview() {
+    document.getElementById('prev-title').textContent = document.getElementById('jobTitle').value || 'Your Job Title';
+    const comp = document.getElementById('company').value || 'Company';
+    const loc  = document.getElementById('location').value || 'Location';
+    document.getElementById('prev-company').textContent = `${comp} · ${loc}`;
+    const sal = document.getElementById('salary').value;
+    document.getElementById('prev-salary').textContent = sal ? '💰 ' + sal : '💰 Competitive';
+
+    const prevSkills = document.getElementById('prev-skills');
+    if (requiredSkills.length === 0) {
+      prevSkills.innerHTML = `<span class="skill-tag neutral">No skills added yet</span>`;
+    } else {
+      prevSkills.innerHTML = requiredSkills.map(s => `<span class="skill-tag neutral">${s}</span>`).join('');
+    }
+  }
+
+  async function handlePostJob(e) {
+    e.preventDefault();
+    if (requiredSkills.length === 0) {
+      showFormAlert('post-alert', '❌ Please add at least one technical skill.', 'error');
+      return;
+    }
+
+    const btn = document.getElementById('submit-job-btn');
+    btn.disabled = true; btn.textContent = 'Publishing...';
+
+    const jobData = {
+      title:          document.getElementById('jobTitle').value.trim(),
+      company:        document.getElementById('company').value.trim(),
+      location:       document.getElementById('location').value.trim(),
+      jobType:        document.getElementById('jobType').value,
+      salaryRange:    document.getElementById('salary').value.trim(),
+      description:    document.getElementById('description').value.trim(),
+      requiredSkills: requiredSkills
+    };
+
+    const res = await RecruiterAPI.postJob(jobData);
+    if (res && res.ok) {
+      showFormAlert('post-alert', '🎉 Job listing published successfully! Redirecting...', 'success');
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 1200);
+    } else {
+      showFormAlert('post-alert', '❌ ' + (res?.data?.detail || 'Failed to post job.'), 'error');
+      btn.disabled = false; btn.textContent = '🚀 Publish Job Listing';
+    }
+  }
+</script>
+</body>
+</html>

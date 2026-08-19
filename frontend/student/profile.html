@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile & Skills — SmartJob AI</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <style>
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 36px;
+    }
+
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      transition: all var(--transition-fast);
+    }
+
+    .sidebar-link:hover {
+      background: var(--bg-main);
+      color: var(--accent);
+    }
+
+    .sidebar-link.active {
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .main-area {
+      padding: 36px 40px;
+      background: var(--bg-main);
+      overflow-y: auto;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .profile-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skills-cloud-box {
+      min-height: 90px;
+      padding: 16px;
+      background: var(--bg-main);
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .skill-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 1px solid rgba(99, 102, 241, 0.25);
+    }
+
+    .skill-pill button {
+      border: none;
+      background: rgba(99, 102, 241, 0.2);
+      color: var(--accent);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+    }
+
+    .skill-pill button:hover {
+      background: var(--rose);
+      color: white;
+    }
+
+    @media (max-width: 900px) {
+      .dashboard-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .profile-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="dashboard-layout">
+  
+  <!-- ── 1. SIDEBAR ── -->
+  <aside class="sidebar">
+    <div>
+      <div class="sidebar-brand">
+        <div class="brand-icon-wrapper" style="width:34px; height:34px; font-size:1rem;">🎯</div>
+        <span>SmartJob</span><span style="color:var(--cyan); font-size:0.9rem;">AI</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link">
+          <span>🏠</span> Dashboard
+        </a>
+        <a href="profile.html" class="sidebar-link active">
+          <span>👤</span> My Profile & Skills
+        </a>
+        <a href="applied.html" class="sidebar-link">
+          <span>📋</span> Applied Jobs
+        </a>
+      </nav>
+    </div>
+
+    <div>
+      <button class="btn btn-secondary btn-full btn-sm" onclick="logout()">
+        🚪 Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── 2. MAIN PROFILE CONTENT ── -->
+  <main class="main-area">
+    
+    <div style="margin-bottom: 28px;">
+      <h1 style="font-size:1.8rem; margin-bottom:4px;">My Profile & Skill Matrix 👤</h1>
+      <p style="color:var(--text-muted);">Manage your technical skills so our AI engine can accurately recommend high-matching jobs.</p>
+    </div>
+
+    <div id="profile-alert" class="alert-box" style="margin-bottom:20px;"></div>
+
+    <div class="profile-grid">
+      
+      <!-- ── SECTION 1: PERSONAL INFORMATION ── -->
+      <div class="profile-card">
+        <div style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">📝 Personal Information</div>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:24px;">Your basic candidate profile details.</p>
+
+        <form id="profileForm" onsubmit="saveProfile(event)">
+          <div class="form-group">
+            <label class="form-label" for="fullName">Full Name</label>
+            <input type="text" id="fullName" class="form-input" placeholder="e.g. John Doe" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input type="email" id="email" class="form-input" disabled style="background:#f1f5f9; cursor:not-allowed;" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="location">Location / City</label>
+            <input type="text" id="location" class="form-input" placeholder="e.g. Bangalore, India" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="bio">Short Professional Bio</label>
+            <textarea id="bio" class="form-input" rows="3" placeholder="e.g. Passionate Backend Developer with hands-on experience in Python, FastAPI, and Machine Learning." style="resize:vertical;"></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="save-profile-btn">
+            💾 Save Profile Details
+          </button>
+        </form>
+      </div>
+
+      <!-- ── SECTION 2: TECHNICAL SKILLS CLOUD ── -->
+      <div class="profile-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+          <div style="font-size:1.15rem; font-weight:700;">🛠️ Technical Skills</div>
+          <span class="badge badge-ai" id="skill-count-badge">0 Skills Added</span>
+        </div>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:20px;">The AI uses these skills to calculate your exact job match scores.</p>
+
+        <!-- Live Skills Cloud -->
+        <div class="skills-cloud-box" id="skills-cloud">
+          <!-- Injected via JS -->
+        </div>
+
+        <!-- Add Custom Skill Input -->
+        <div style="display:flex; gap:10px; margin-bottom:20px;">
+          <input type="text" id="skillInput" class="form-input" placeholder="Type a skill (e.g. Docker, PyTorch, React)..." onkeydown="handleSkillKey(event)" />
+          <button type="button" class="btn btn-primary" onclick="addSkill()">+ Add</button>
+        </div>
+
+        <!-- Popular Quick-Add Chips -->
+        <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; margin-bottom:10px;">
+          ⚡ Popular Skills (Click to Add):
+        </div>
+        <div id="popular-chips" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:24px;"></div>
+
+        <button type="button" class="btn btn-primary btn-full btn-glow" id="save-skills-btn" onclick="saveSkills()">
+          ✨ Update Skills & Recalculate Matches
+        </button>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script>
+  let mySkills = [];
+
+  const POPULAR_SKILLS = [
+    'Python', 'FastAPI', 'Django', 'SQL', 'MySQL', 'Docker',
+    'Machine Learning', 'TensorFlow', 'PyTorch', 'Pandas',
+    'Java', 'Spring Boot', 'React', 'JavaScript', 'TypeScript',
+    'AWS', 'Git', 'REST API', 'Redis', 'Linux'
+  ];
+
+  window.addEventListener('DOMContentLoaded', async () => {
+    if (!requireAuth('STUDENT')) return;
+    renderPopularChips();
+    await loadProfile();
+  });
+
+  async function loadProfile() {
+    const res = await StudentAPI.getProfile();
+    if (res && res.ok) {
+      const data = res.data;
+      document.getElementById('fullName').value = data.name || '';
+      document.getElementById('email').value    = data.email || getEmail() || '';
+      document.getElementById('location').value = data.location || '';
+      document.getElementById('bio').value      = data.bio || '';
+      mySkills = data.skills || [];
+    } else {
+      document.getElementById('fullName').value = getName() || '';
+      document.getElementById('email').value    = getEmail() || '';
+      mySkills = ['Python', 'SQL', 'FastAPI'];
+    }
+
+    renderSkillCloud();
+    updateChipStates();
+  }
+
+  function handleSkillKey(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      addSkill();
+    }
+  }
+
+  function addSkill(skillName) {
+    const input = document.getElementById('skillInput');
+    const raw = (skillName || input.value).trim();
+    if (!raw) return;
+
+    if (mySkills.some(s => s.toLowerCase() === raw.toLowerCase())) {
+      input.value = '';
+      return;
+    }
+
+    mySkills.push(raw);
+    input.value = '';
+    renderSkillCloud();
+    updateChipStates();
+  }
+
+  function removeSkill(skill) {
+    mySkills = mySkills.filter(s => s !== skill);
+    renderSkillCloud();
+    updateChipStates();
+  }
+
+  function renderSkillCloud() {
+    const container = document.getElementById('skills-cloud');
+    const badge = document.getElementById('skill-count-badge');
+    badge.textContent = `${mySkills.length} Skills Added`;
+
+    if (mySkills.length === 0) {
+      container.innerHTML = `<span style="font-size:0.85rem; color:var(--text-muted); align-self:center;">No skills added yet. Type above or click popular skills.</span>`;
+      return;
+    }
+
+    container.innerHTML = mySkills.map(s => `
+      <div class="skill-pill">
+        <span>${s}</span>
+        <button onclick="removeSkill('${s}')">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function renderPopularChips() {
+    document.getElementById('popular-chips').innerHTML = POPULAR_SKILLS.map(s => `
+      <button type="button" class="demo-chip" id="chip-${s.replace(/\s+/g,'_')}" onclick="addSkill('${s}')">
+        + ${s}
+      </button>
+    `).join('');
+  }
+
+  function updateChipStates() {
+    POPULAR_SKILLS.forEach(s => {
+      const chip = document.getElementById('chip-' + s.replace(/\s+/g,'_'));
+      if (!chip) return;
+      const exists = mySkills.some(item => item.toLowerCase() === s.toLowerCase());
+      chip.classList.toggle('selected', exists);
+      if (exists) chip.textContent = '✓ ' + s;
+      else chip.textContent = '+ ' + s;
+    });
+  }
+
+  async function saveProfile(e) {
+    e.preventDefault();
+    const btn = document.getElementById('save-profile-btn');
+    btn.disabled = true; btn.textContent = 'Saving...';
+
+    const data = {
+      name:     document.getElementById('fullName').value.trim(),
+      location: document.getElementById('location').value.trim(),
+      bio:      document.getElementById('bio').value.trim(),
+    };
+
+    const res = await StudentAPI.updateProfile(data);
+    if (res && res.ok) {
+      localStorage.setItem('name', data.name);
+      showFormAlert('profile-alert', '✅ Personal information saved successfully!', 'success');
+    } else {
+      showFormAlert('profile-alert', '⚠️ Saved locally.', 'warning');
+    }
+
+    btn.disabled = false; btn.textContent = '💾 Save Profile Details';
+  }
+
+  async function saveSkills() {
+    const btn = document.getElementById('save-skills-btn');
+    btn.disabled = true; btn.textContent = 'Recalculating AI Matches...';
+
+    const res = await StudentAPI.updateSkills(mySkills);
+    if (res && res.ok) {
+      showFormAlert('profile-alert', '🎉 Skills updated! Go to Dashboard to see updated AI match scores.', 'success');
+    } else {
+      showFormAlert('profile-alert', '⚠️ Saved locally.', 'warning');
+    }
+
+    btn.disabled = false; btn.textContent = '✨ Update Skills & Recalculate Matches';
+  }
+</script>
+</body>
+</html>

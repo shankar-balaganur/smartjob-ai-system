@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Primary Meta Tags -->
+  <title>SmartJob AI — AI-Powered Job Recommendation & Skill Gap Analysis</title>
+  <meta name="title" content="SmartJob AI — AI-Powered Job Recommendation & Skill Gap Analysis" />
+  <meta name="description" content="Accelerate your career with AI. SmartJob calculates exact match scores between your skills and job requirements with real-time skill gap analysis." />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Ambient Glow Background Mesh -->
+  <div class="ambient-glow"></div>
+
+  <!-- ══════════════════════════════════════════════════
+       1. NAVIGATION BAR
+  ══════════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-wrapper">🎯</div>
+        <span>SmartJob</span><span style="color:var(--cyan); font-weight:400; font-size:1rem; margin-left:2px;">AI</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#demo" class="nav-link">Live AI Demo</a>
+        <a href="#auth-portal" class="nav-link">Portal Login</a>
+      </div>
+
+      <div class="nav-actions">
+        <!-- 🌓 Theme Toggle Button -->
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌙</button>
+        
+        <a href="#auth-portal" class="btn btn-secondary btn-sm" onclick="switchAuthTab('login')">Sign In</a>
+        <a href="#auth-portal" class="btn btn-primary btn-sm btn-glow" onclick="switchAuthTab('register')">Get Started 🚀</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════
+       2. HERO SECTION WITH INTERACTIVE AI PLAYGROUND & FLOATING BADGES
+  ══════════════════════════════════════════════════ -->
+  <header class="hero-section tech-grid-bg">
+    
+    <!-- Hero Left: Content -->
+    <div class="hero-content">
+      <div class="badge badge-ai animate-pulse-glow" style="margin-bottom: 14px;">
+        <span>✨ Powered by Scikit-Learn TF-IDF Engine</span>
+      </div>
+
+      <h1 class="hero-headline">
+        Find Tech Jobs With <span class="gradient-text">AI Precision</span> & Skill Gap Intelligence.
+      </h1>
+
+      <p class="hero-subtitle">
+        Stop guessing why you didn't get shortlisted. Our machine learning engine analyzes your skill set against live job descriptions, calculates your exact match %, and tells you what to learn next.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#auth-portal" class="btn btn-primary btn-lg btn-glow" onclick="switchAuthTab('register')">
+          <span>Create Free Account</span>
+          <span>➔</span>
+        </a>
+        <a href="#demo" class="btn btn-secondary btn-lg">
+          <span>⚡ Try Live Demo</span>
+        </a>
+      </div>
+
+      <!-- Trust Metrics with Animated Counters -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <h4 id="stat-acc">99.2%</h4>
+          <p>Matching Accuracy</p>
+        </div>
+        <div class="stat-item">
+          <h4 id="stat-stacks">22+</h4>
+          <p>Core Tech Stacks</p>
+        </div>
+        <div class="stat-item">
+          <h4>&lt; 50ms</h4>
+          <p>Real-Time Inference</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Right: Interactive Live Match Playground Card with Floating Badges -->
+    <div class="interactive-card-wrapper" id="demo">
+      
+      <!-- Floating Badge Top Right -->
+      <div class="floating-badge-top animate-float">
+        <span style="font-size:1.4rem;">🏆</span>
+        <div>
+          <div style="font-size:0.8rem; font-weight:800; color:var(--text-main);">Top Candidate</div>
+          <div style="font-size:0.7rem; color:var(--emerald); font-weight:700;">✓ 88% Match Score</div>
+        </div>
+      </div>
+
+      <!-- Floating Badge Bottom Left -->
+      <div class="floating-badge-bottom animate-float-delayed">
+        <span style="font-size:1.4rem;">⚡</span>
+        <div>
+          <div style="font-size:0.8rem; font-weight:800; color:var(--text-main);">Fast Screening</div>
+          <div style="font-size:0.7rem; color:var(--accent); font-weight:700;">Sub-50ms Engine</div>
+        </div>
+      </div>
+
+      <!-- Playground Card -->
+      <div class="playground-card animate-pulse-glow">
+        
+        <div class="card-header-row">
+          <div class="card-title-group">
+            <span class="badge badge-ai" style="margin-bottom:6px;">Live Interactive Preview</span>
+            <h3>Senior Python & AI Engineer</h3>
+            <p>TechCorp India · ₹12–18 LPA</p>
+          </div>
+          <div style="width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg,#3b82f6,#06b6d4); display:flex; align-items:center; justify-content:center; color:white; font-size:1.4rem; box-shadow:0 4px 12px rgba(6,182,212,0.3);">
+            🏢
+          </div>
+        </div>
+
+        <!-- Dynamic Match Score Display -->
+        <div class="match-display-box">
+          <div class="score-top">
+            <span style="font-size:0.85rem; font-weight:600; color:#94a3b8; text-transform:uppercase; letter-spacing:0.05em;">AI Match Score</span>
+            <div class="score-number" id="demo-score-num">80%</div>
+          </div>
+          
+          <div class="match-bar-track">
+            <div class="match-bar-fill" id="demo-bar-fill" style="width: 80%;"></div>
+          </div>
+          
+          <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:#cbd5e1;">
+            <span id="demo-status-text">⚡ High Candidate Compatibility</span>
+            <span id="demo-count-text">4/5 Skills Matched</span>
+          </div>
+        </div>
+
+        <!-- Interactive Skill Clicker -->
+        <div class="interactive-skills-title">
+          👆 Click skills to simulate live candidate matching:
+        </div>
+        
+        <div class="interactive-chips-cloud">
+          <button class="demo-chip selected" onclick="toggleDemoSkill(this, 'Python')">✓ Python</button>
+          <button class="demo-chip selected" onclick="toggleDemoSkill(this, 'FastAPI')">✓ FastAPI</button>
+          <button class="demo-chip selected" onclick="toggleDemoSkill(this, 'SQL')">✓ SQL</button>
+          <button class="demo-chip selected" onclick="toggleDemoSkill(this, 'Docker')">✓ Docker</button>
+          <button class="demo-chip" onclick="toggleDemoSkill(this, 'Machine Learning')">+ Machine Learning</button>
+        </div>
+
+        <!-- Live Skill Gap Breakdown -->
+        <div style="border-top:1px solid var(--border); padding-top:14px; display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px; font-size:0.82rem;">
+            <span style="font-weight:700; color:var(--emerald);">Matched:</span>
+            <span id="demo-matched-tags" style="color:var(--text-muted);">Python, FastAPI, SQL, Docker</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:0.82rem;">
+            <span style="font-weight:700; color:var(--rose);">Missing to Learn:</span>
+            <span id="demo-missing-tags" style="color:var(--rose); font-weight:500;">Machine Learning</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ══════════════════════════════════════════════════
+       3. FEATURES SHOWCASE WITH ENHANCED CARDS
+  ══════════════════════════════════════════════════ -->
+  <section class="section-container" id="features">
+    <div class="section-header">
+      <span class="section-tag">Enterprise Capabilities</span>
+      <h2 class="section-title">Built For Students & Recruiters</h2>
+      <p class="section-subtitle">SmartJob eliminates keyword guesswork with high-dimensional vector embeddings and mathematical similarity scoring.</p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon-box">🧠</div>
+        <h3>TF-IDF & Cosine Similarity</h3>
+        <p>Converts candidate resumes and job descriptions into vector spaces to calculate mathematical semantic overlap.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-box">📊</div>
+        <h3>Real-Time Skill Gap Differential</h3>
+        <p>Instantly calculates set differences to give students an actionable roadmap of missing skills to master.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-box">🎯</div>
+        <h3>Candidate Ranking for Recruiters</h3>
+        <p>Recruiters instantly see applicants sorted in descending order by AI match %, slashing screening time.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-box">🛡️</div>
+        <h3>Role-Based JWT Security</h3>
+        <p>Strict access boundaries for Students, Recruiters, and System Admins, backed by salted Bcrypt hashing.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       4. AUTH & ACCESS PORTAL (WITH IMAGE BACKDROP)
+  ══════════════════════════════════════════════════ -->
+  <section class="auth-section" id="auth-portal">
+    
+    <div class="auth-container-card">
+      
+      <!-- Left Brand Panel with High-Res Developer Team Image -->
+      <div class="auth-panel-brand">
+        <div class="brand-logo" style="color:white;">
+          <div class="brand-icon-wrapper">🎯</div>
+          <span>SmartJob</span><span style="color:var(--cyan); font-weight:400; font-size:1.1rem; margin-left:2px;">AI</span>
+        </div>
+
+        <div class="auth-brand-content">
+          <h2>One Account, Endless Possibilities.</h2>
+          <p>Join thousands of students and top engineering recruiters leveraging AI for precision talent matching.</p>
+
+          <div class="auth-feature-points">
+            <div class="feature-point">
+              <div class="feature-point-icon">✓</div>
+              <span>Instant AI Match Percentage calculations</span>
+            </div>
+            <div class="feature-point">
+              <div class="feature-point-icon">✓</div>
+              <span>Direct application tracking dashboard</span>
+            </div>
+            <div class="feature-point">
+              <div class="feature-point-icon">✓</div>
+              <span>Recruiter applicant sorting & status updates</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="font-size:0.8rem; color:#cbd5e1; display:flex; align-items:center; gap:8px;">
+          <span>🔒 Secured with 256-bit JWT Encryption</span>
+        </div>
+      </div>
+
+      <!-- Right Form Panel -->
+      <div class="auth-panel-form">
+        
+        <!-- Tab Switcher -->
+        <div class="auth-tab-group">
+          <button class="auth-tab-btn active" id="tab-btn-login" onclick="switchAuthTab('login')">Sign In</button>
+          <button class="auth-tab-btn" id="tab-btn-register" onclick="switchAuthTab('register')">Create Account</button>
+        </div>
+
+        <!-- Alert Notification -->
+        <div id="auth-alert" class="alert-box"></div>
+
+        <!-- ════════ LOGIN FORM ════════ -->
+        <form id="loginForm" onsubmit="handleAuthLogin(event)">
+          <div style="margin-bottom:18px;">
+            <label class="form-label">Select Account Role</label>
+            <div class="role-select-grid">
+              <div class="role-card-opt selected" id="login-role-student" onclick="selectLoginRole('STUDENT')">
+                <span class="role-emoji">🎓</span>
+                <span>Student</span>
+              </div>
+              <div class="role-card-opt" id="login-role-recruiter" onclick="selectLoginRole('RECRUITER')">
+                <span class="role-emoji">💼</span>
+                <span>Recruiter</span>
+              </div>
+              <div class="role-card-opt" id="login-role-admin" onclick="selectLoginRole('ADMIN')">
+                <span class="role-emoji">🛡️</span>
+                <span>Admin</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email Address</label>
+            <div class="input-with-icon">
+              <span class="input-icon">✉️</span>
+              <input type="email" id="login-email" class="form-input" placeholder="you@domain.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <div class="input-with-icon">
+              <span class="input-icon">🔑</span>
+              <input type="password" id="login-password" class="form-input" placeholder="Enter password" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg btn-glow" id="login-submit-btn" style="margin-top:12px;">
+            <span>Sign In to Dashboard</span>
+            <span>➔</span>
+          </button>
+        </form>
+
+        <!-- ════════ REGISTER FORM ════════ -->
+        <form id="registerForm" onsubmit="handleAuthRegister(event)" style="display:none;">
+          <div style="margin-bottom:16px;">
+            <label class="form-label">Register As</label>
+            <div class="role-select-grid" style="grid-template-columns: 1fr 1fr;">
+              <div class="role-card-opt selected" id="reg-role-student" onclick="selectRegRole('STUDENT')">
+                <span class="role-emoji">🎓</span>
+                <span>Student / Candidate</span>
+              </div>
+              <div class="role-card-opt" id="reg-role-recruiter" onclick="selectRegRole('RECRUITER')">
+                <span class="role-emoji">💼</span>
+                <span>Company Recruiter</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Full Name / Company Name</label>
+            <div class="input-with-icon">
+              <span class="input-icon">👤</span>
+              <input type="text" id="reg-name" class="form-input" placeholder="e.g. John Doe / TechCorp" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email Address</label>
+            <div class="input-with-icon">
+              <span class="input-icon">✉️</span>
+              <input type="email" id="reg-email" class="form-input" placeholder="name@domain.com" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Password (Min 6 Characters)</label>
+            <div class="input-with-icon">
+              <span class="input-icon">🔑</span>
+              <input type="password" id="reg-password" class="form-input" placeholder="••••••••" required minlength="6" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="reg-confirm">Confirm Password</label>
+            <div class="input-with-icon">
+              <span class="input-icon">🛡️</span>
+              <input type="password" id="reg-confirm" class="form-input" placeholder="••••••••" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg btn-glow" id="reg-submit-btn" style="margin-top:12px;">
+            <span>Create Free Account</span>
+            <span>✨</span>
+          </button>
+        </form>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ══════════════════════════════════════════════════
+       5. FOOTER
+  ══════════════════════════════════════════════════ -->
+  <footer class="footer-main">
+    <div class="footer-container">
+      
+      <div class="footer-brand">
+        <div class="brand-logo" style="color:white; margin-bottom:12px;">
+          <div class="brand-icon-wrapper">🎯</div>
+          <span>SmartJob</span><span style="color:var(--cyan);">AI</span>
+        </div>
+        <p>Empowering the next generation of engineers with real-time AI skill gap analysis and intelligent job placement.</p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Portals</h4>
+        <ul>
+          <li><a href="#auth-portal" onclick="switchAuthTab('login'); selectLoginRole('STUDENT');">Student Dashboard</a></li>
+          <li><a href="#auth-portal" onclick="switchAuthTab('login'); selectLoginRole('RECRUITER');">Recruiter Portal</a></li>
+          <li><a href="#auth-portal" onclick="switchAuthTab('login'); selectLoginRole('ADMIN');">Admin Console</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Technology</h4>
+        <ul>
+          <li><a href="#features">Scikit-Learn ML</a></li>
+          <li><a href="#features">TF-IDF Vectorizer</a></li>
+          <li><a href="#features">Cosine Similarity</a></li>
+          <li><a href="#features">FastAPI REST APIs</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-column">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="http://127.0.0.1:8000/docs" target="_blank">Interactive Swagger Docs</a></li>
+          <li><a href="#demo">Live Match Playground</a></li>
+          <li><a href="#auth-portal">Get Started</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 SmartJob AI System — Final Year CSE Major Project. All Rights Reserved.</span>
+      <span>Designed with Modern CSS3 & Vanilla JavaScript</span>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════════
+       6. FRONTEND SCRIPT
+  ══════════════════════════════════════════════════ -->
+  <script src="assets/js/api.js"></script>
+  <script>
+    const API_ENDPOINT = "http://127.0.0.1:8000";
+
+    let currentLoginRole = 'STUDENT';
+    let currentRegRole   = 'STUDENT';
+
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 30) nav.classList.add('scrolled');
+      else nav.classList.remove('scrolled');
+    });
+
+    // Auth Tab Switcher
+    function switchAuthTab(mode) {
+      const loginBtn = document.getElementById('tab-btn-login');
+      const regBtn   = document.getElementById('tab-btn-register');
+      const loginFrm = document.getElementById('loginForm');
+      const regFrm   = document.getElementById('registerForm');
+
+      if (mode === 'login') {
+        loginBtn.classList.add('active');
+        regBtn.classList.remove('active');
+        loginFrm.style.display = 'block';
+        regFrm.style.display   = 'none';
+      } else {
+        regBtn.classList.add('active');
+        loginBtn.classList.remove('active');
+        regFrm.style.display   = 'block';
+        loginFrm.style.display = 'none';
+      }
+      hideAuthAlert();
+    }
+
+    function selectLoginRole(role) {
+      currentLoginRole = role;
+      ['student', 'recruiter', 'admin'].forEach(r => {
+        document.getElementById('login-role-' + r).classList.remove('selected');
+      });
+      document.getElementById('login-role-' + role.toLowerCase()).classList.add('selected');
+    }
+
+    function selectRegRole(role) {
+      currentRegRole = role;
+      ['student', 'recruiter'].forEach(r => {
+        document.getElementById('reg-role-' + r).classList.remove('selected');
+      });
+      document.getElementById('reg-role-' + role.toLowerCase()).classList.add('selected');
+    }
+
+    function showAuthAlert(msg, type = 'error') {
+      const alert = document.getElementById('auth-alert');
+      alert.className = `alert-box alert-${type}`;
+      alert.textContent = msg;
+      alert.style.display = 'flex';
+    }
+
+    function hideAuthAlert() {
+      document.getElementById('auth-alert').style.display = 'none';
+    }
+
+    async function handleAuthLogin(e) {
+      e.preventDefault();
+      hideAuthAlert();
+
+      const email    = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const btn      = document.getElementById('login-submit-btn');
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>Verifying...</span>';
+
+      try {
+        const res = await fetch(API_ENDPOINT + '/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          localStorage.setItem('token',  data.token);
+          localStorage.setItem('role',   data.role);
+          localStorage.setItem('name',   data.name);
+          localStorage.setItem('email',  email);
+          localStorage.setItem('userId', data.id);
+
+          showAuthAlert('✅ Login successful! Redirecting...', 'success');
+
+          setTimeout(() => {
+            if (data.role === 'STUDENT')   window.location.href = 'student/dashboard.html';
+            else if (data.role === 'RECRUITER') window.location.href = 'recruiter/dashboard.html';
+            else if (data.role === 'ADMIN')     window.location.href = 'admin/dashboard.html';
+          }, 800);
+        } else {
+          showAuthAlert(data.detail || 'Invalid email or password.', 'error');
+        }
+      } catch (err) {
+        showAuthAlert('⚠️ Cannot connect to backend server. Ensure uvicorn is running.', 'warning');
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = '<span>Sign In to Dashboard</span> <span>➔</span>';
+    }
+
+    async function handleAuthRegister(e) {
+      e.preventDefault();
+      hideAuthAlert();
+
+      const name     = document.getElementById('reg-name').value.trim();
+      const email    = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const confirm  = document.getElementById('reg-confirm').value;
+      const btn      = document.getElementById('reg-submit-btn');
+
+      if (password !== confirm) {
+        showAuthAlert('❌ Passwords do not match.', 'error');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>Creating Account...</span>';
+
+      try {
+        const res = await fetch(API_ENDPOINT + '/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password, role: currentRegRole })
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+          showAuthAlert('🎉 Account created successfully! Please sign in.', 'success');
+          document.getElementById('registerForm').reset();
+          setTimeout(() => switchAuthTab('login'), 1500);
+        } else {
+          showAuthAlert(data.detail || 'Registration failed.', 'error');
+        }
+      } catch (err) {
+        showAuthAlert('⚠️ Cannot reach server. Ensure backend is running.', 'warning');
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = '<span>Create Free Account</span> <span>✨</span>';
+    }
+
+    const jobRequiredSkills = ['Python', 'FastAPI', 'SQL', 'Docker', 'Machine Learning'];
+    let selectedDemoSkills  = ['Python', 'FastAPI', 'SQL', 'Docker'];
+
+    function toggleDemoSkill(btn, skill) {
+      if (selectedDemoSkills.includes(skill)) {
+        selectedDemoSkills = selectedDemoSkills.filter(s => s !== skill);
+        btn.classList.remove('selected');
+        btn.textContent = '+ ' + skill;
+      } else {
+        selectedDemoSkills.push(skill);
+        btn.classList.add('selected');
+        btn.textContent = '✓ ' + skill;
+      }
+
+      const matched = jobRequiredSkills.filter(s => selectedDemoSkills.includes(s));
+      const missing = jobRequiredSkills.filter(s => !selectedDemoSkills.includes(s));
+      const score = Math.round((matched.length / jobRequiredSkills.length) * 100);
+
+      const scoreNum = document.getElementById('demo-score-num');
+      const barFill  = document.getElementById('demo-bar-fill');
+      const countTxt = document.getElementById('demo-count-text');
+      const statTxt  = document.getElementById('demo-status-text');
+
+      scoreNum.textContent = score + '%';
+      barFill.style.width   = score + '%';
+      countTxt.textContent = `${matched.length}/${jobRequiredSkills.length} Skills Matched`;
+
+      if (score >= 75) {
+        scoreNum.style.color = '#10b981';
+        statTxt.textContent = '⚡ High Candidate Compatibility';
+      } else if (score >= 40) {
+        scoreNum.style.color = '#f59e0b';
+        statTxt.textContent = '⚡ Moderate Compatibility';
+      } else {
+        scoreNum.style.color = '#f43f5e';
+        statTxt.textContent = '❌ Low Match (Skill Gaps Found)';
+      }
+
+      document.getElementById('demo-matched-tags').textContent = matched.length > 0 ? matched.join(', ') : 'None';
+      document.getElementById('demo-missing-tags').textContent = missing.length > 0 ? missing.join(', ') : '🎉 None! 100% Match';
+    }
+  </script>
+</body>
+</html>

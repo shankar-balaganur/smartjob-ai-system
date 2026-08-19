@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Console — SmartJob AI</title>
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <style>
+    .dashboard-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      background: var(--bg-card);
+      border-right: 1px solid var(--border);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 36px;
+    }
+    .main-area {
+      padding: 36px 40px;
+      background: var(--bg-main);
+      overflow-y: auto;
+    }
+    .top-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .metric-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+    .metric-icon-purple { background: #f3e8ff; color: #9333ea; }
+    .metric-icon-blue   { background: var(--accent-light); color: var(--accent); }
+    .metric-icon-green  { background: var(--emerald-light); color: var(--emerald); }
+    .metric-icon-amber  { background: var(--amber-light); color: var(--amber); }
+
+    .metric-info h3 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .metric-info p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .table-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .table-row-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .table-row-item:last-child {
+      border-bottom: none;
+    }
+
+    @media (max-width: 960px) {
+      .dashboard-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .metrics-grid { grid-template-columns: 1fr 1fr; }
+      .admin-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="dashboard-layout">
+  <aside class="sidebar">
+    <div>
+      <div class="sidebar-brand">
+        <div class="brand-icon-wrapper" style="width:34px; height:34px; font-size:1rem;">🎯</div>
+        <span>SmartJob</span><span style="color:var(--cyan); font-size:0.9rem;">AI</span>
+      </div>
+
+      <nav style="display:flex; flex-direction:column; gap:6px;">
+        <a href="dashboard.html" style="display:flex; align-items:center; gap:12px; padding:12px 16px; border-radius:var(--radius-md); background:var(--accent-light); color:var(--accent); font-weight:700;">
+          <span>🛡️</span> Admin Console
+        </a>
+      </nav>
+    </div>
+
+    <div>
+      <button class="btn btn-secondary btn-full btn-sm" onclick="logout()">
+        🚪 Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-area">
+    <div class="top-header-row">
+      <div>
+        <h1 style="font-size:1.8rem; margin-bottom:4px;">System Governance & Moderation 🛡️</h1>
+        <p style="font-size:0.92rem; color:var(--text-muted);">Overview of registered users, active postings, and system performance.</p>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:12px;">
+        <!-- 🌓 Theme Switcher -->
+        <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode">🌙</button>
+
+        <div style="display:flex; align-items:center; gap:10px; background:var(--bg-card); padding:8px 16px; border-radius:var(--radius-full); border:1px solid var(--border);">
+          <div style="width:32px; height:32px; border-radius:50%; background:#9333ea; color:white; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.8rem;">AD</div>
+          <span style="font-weight:700; font-size:0.88rem;">System Administrator</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="admin-alert" class="alert-box" style="margin-bottom:20px;"></div>
+
+    <!-- METRICS -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-icon-box metric-icon-purple">👥</div>
+        <div class="metric-info">
+          <h3 id="stat-users">—</h3>
+          <p>Total Registered Users</p>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon-box metric-icon-blue">🎓</div>
+        <div class="metric-info">
+          <h3 id="stat-students">—</h3>
+          <p>Students</p>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon-box metric-icon-amber">💼</div>
+        <div class="metric-info">
+          <h3 id="stat-recruiters">—</h3>
+          <p>Recruiters</p>
+        </div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon-box metric-icon-green">📋</div>
+        <div class="metric-info">
+          <h3 id="stat-jobs">—</h3>
+          <p>Total Job Openings</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TWO COLUMN: USERS + JOBS -->
+    <div class="admin-grid">
+      
+      <!-- 1. USER MANAGEMENT -->
+      <div class="table-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+          <h3 style="font-size:1.15rem;">👤 Registered Accounts</h3>
+          <span class="badge badge-ai" id="user-count-badge">0 Users</span>
+        </div>
+        <div id="users-list" style="max-height: 480px; overflow-y: auto;">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+
+      <!-- 2. JOB MODERATION -->
+      <div class="table-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+          <h3 style="font-size:1.15rem;">📋 Published Job Listings</h3>
+          <span class="badge badge-ai" id="job-count-badge">0 Jobs</span>
+        </div>
+        <div id="jobs-list" style="max-height: 480px; overflow-y: auto;">
+          <!-- Injected via JS -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', async () => {
+    if (!requireAuth('ADMIN')) return;
+    await loadAdminData();
+  });
+
+  async function loadAdminData() {
+    // Load Users
+    const uRes = await AdminAPI.getAllUsers();
+    const users = uRes && uRes.ok ? uRes.data : [];
+
+    // Load Jobs
+    const jRes = await AdminAPI.getAllJobs();
+    const jobs = jRes && jRes.ok ? jRes.data : [];
+
+    // Update Stats
+    const students = users.filter(u => u.role === 'STUDENT').length;
+    const recruiters = users.filter(u => u.role === 'RECRUITER').length;
+
+    document.getElementById('stat-users').textContent      = users.length;
+    document.getElementById('stat-students').textContent   = students;
+    document.getElementById('stat-recruiters').textContent = recruiters;
+    document.getElementById('stat-jobs').textContent       = jobs.length;
+
+    document.getElementById('user-count-badge').textContent = `${users.length} Users`;
+    document.getElementById('job-count-badge').textContent  = `${jobs.length} Jobs`;
+
+    renderUsers(users);
+    renderJobs(jobs);
+  }
+
+  function renderUsers(users) {
+    const container = document.getElementById('users-list');
+    if (!users || users.length === 0) {
+      container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:20px;">No users found.</p>`;
+      return;
+    }
+
+    container.innerHTML = users.map(u => `
+      <div class="table-row-item">
+        <div>
+          <div style="font-weight:700; font-size:0.95rem; margin-bottom:2px;">${u.name}</div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">✉️ ${u.email}</div>
+          <span class="badge ${u.role === 'STUDENT' ? 'badge-ai' : u.role === 'RECRUITER' ? 'badge-warning' : 'badge-success'}" style="margin-top:4px; font-size:0.68rem;">
+            ${u.role}
+          </span>
+        </div>
+
+        <div>
+          ${u.role !== 'ADMIN' ? `
+            <button class="btn btn-secondary btn-sm" style="color:var(--rose); border-color:rgba(244,63,94,0.3);" onclick="deleteUser(${u.id}, '${u.name}')">
+              🗑️ Delete
+            </button>` : '<span style="font-size:0.75rem; color:var(--text-muted);">System</span>'}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderJobs(jobs) {
+    const container = document.getElementById('jobs-list');
+    if (!jobs || jobs.length === 0) {
+      container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:20px;">No jobs found.</p>`;
+      return;
+    }
+
+    container.innerHTML = jobs.map(j => `
+      <div class="table-row-item">
+        <div>
+          <div style="font-weight:700; font-size:0.95rem; margin-bottom:2px;">${j.title}</div>
+          <div style="font-size:0.8rem; color:var(--text-muted);">🏢 ${j.company} · 📍 ${j.location || 'Remote'}</div>
+          <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">👥 ${j.applicantCount || 0} Applicants</div>
+        </div>
+
+        <div>
+          <button class="btn btn-secondary btn-sm" style="color:var(--rose); border-color:rgba(244,63,94,0.3);" onclick="deleteJob(${j.id}, '${j.title}')">
+            🗑️ Remove
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  async function deleteUser(id, name) {
+    if (!confirm(`Are you sure you want to delete user "${name}"?`)) return;
+    const res = await AdminAPI.deleteUser(id);
+    if (res && res.ok) {
+      showFormAlert('admin-alert', `✅ User "${name}" deleted.`, 'success');
+      loadAdminData();
+    } else {
+      showFormAlert('admin-alert', '❌ Failed to delete user.', 'error');
+    }
+  }
+
+  async function deleteJob(id, title) {
+    if (!confirm(`Are you sure you want to remove job listing "${title}"?`)) return;
+    const res = await AdminAPI.deleteJob(id);
+    if (res && res.ok) {
+      showFormAlert('admin-alert', `✅ Job listing "${title}" removed.`, 'success');
+      loadAdminData();
+    } else {
+      showFormAlert('admin-alert', '❌ Failed to delete job.', 'error');
+    }
+  }
+</script>
+</body>
+</html>
